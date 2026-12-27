@@ -49,8 +49,8 @@ routesMap.set('default', [
 ])
 ```
 
-If no route matches the version requested by a client then the next middleware in the chain will be called.
-To set a route fallback incase no version matches set a 'default' key on the routes map, for example:
+If no route matches the requested version, the `default` handler runs when one is configured. Without a `default`, the middleware calls `next(err)` with a `RouteVersionUnmatchedError`, so Express passes control to error-handling middleware.
+To configure a fallback, set a `'default'` key on the routes map:
 
 ```js
 routesMap.set('default', (req, res, next) => {

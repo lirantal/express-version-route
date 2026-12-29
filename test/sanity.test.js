@@ -239,6 +239,22 @@ test('given 2 versions, max version matches', t => {
   t.is(result.testVersion, v2)
 })
 
+test('dispatches the selected maximum version when an earlier shorthand also matches', t => {
+  const handlers = [
+    ['1.0', () => '1.0'],
+    ['1.0.0', () => '1.0.0'],
+    ['1.0.2', () => '1.0.2']
+  ]
+
+  for (const routes of [new Map(handlers), handlers]) {
+    const middleware = versionRouter.route(routes, { useMaxVersion: true })
+    const next = () => t.fail('Expected a matching route')
+
+    t.is(middleware({ version: '1.0.2' }, {}, next), '1.0')
+    t.is(middleware({ version: '1.0' }, {}, next), '1.0.2')
+  }
+})
+
 test('given 2 versions, if no max version default matches', t => {
   const v1 = '1.2.0'
   const v2 = '1.2.3'

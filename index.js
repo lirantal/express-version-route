@@ -33,7 +33,7 @@ class versionRouter {
         const maxVersion = semver.maxSatisfying(versionArray, req.version)
         if (maxVersion) {
           for (const [versionKey, versionRouter] of versionsMap) {
-            if (this.checkVersionMatch(maxVersion, versionKey)) {
+            if (versionKey === maxVersion) {
               return dispatchRoute(versionRouter, req, res, next)
             }
           }
